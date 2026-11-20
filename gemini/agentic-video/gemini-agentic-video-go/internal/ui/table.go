@@ -64,7 +64,7 @@ func RenderCatalogTable(scenarios []catalog.Scenario) string {
 	for _, sc := range scenarios {
 		isMultiVideo := len(sc.MultiVideos) > 0
 		isMultiTurn := len(sc.MultiTurns) > 0
-		typeBadge := RenderScenarioTypeBadge(sc.Name, sc.Mode, isMultiVideo, isMultiTurn)
+		typeBadge := RenderScenarioTypeBadge(sc.Mode, isMultiVideo, isMultiTurn)
 
 		tbl.Row(
 			strconv.Itoa(sc.ID),
@@ -80,24 +80,30 @@ func RenderCatalogTable(scenarios []catalog.Scenario) string {
 
 // RenderBenchmarkTable renders the side-by-side Agentic vs Static benchmark comparison.
 func RenderBenchmarkTable(agenticUsage, staticUsage *genai.GenerateContentResponseUsageMetadata, agenticDuration, staticDuration time.Duration) string {
-	agenticTotal := int64(0)
-	staticTotal := int64(0)
-	agenticPrompt := int32(0)
-	staticPrompt := int32(0)
-	agenticCandidates := int32(0)
-	staticCandidates := int32(0)
-	agenticThoughts := int32(0)
-	staticThoughts := int32(0)
+	var agenticTotal, staticTotal int64
+	var (
+		agenticPrompt, staticPrompt         int32
+		agenticCandidates, staticCandidates int32
+		agenticToolUse, staticToolUse       int32
+		agenticCached, staticCached         int32
+		agenticThoughts, staticThoughts     int32
+		agenticToolDetails                  string
+	)
 
 	if agenticUsage != nil {
 		agenticTotal = int64(agenticUsage.TotalTokenCount)
 		agenticPrompt = agenticUsage.PromptTokenCount
+		agenticToolUse = agenticUsage.ToolUsePromptTokenCount
+		agenticCached = agenticUsage.CachedContentTokenCount
 		agenticCandidates = agenticUsage.CandidatesTokenCount
 		agenticThoughts = agenticUsage.ThoughtsTokenCount
+		agenticToolDetails = telemetry.FormatModalityDetails(agenticUsage.ToolUsePromptTokensDetails)
 	}
 	if staticUsage != nil {
 		staticTotal = int64(staticUsage.TotalTokenCount)
 		staticPrompt = staticUsage.PromptTokenCount
+		staticToolUse = staticUsage.ToolUsePromptTokenCount
+		staticCached = staticUsage.CachedContentTokenCount
 		staticCandidates = staticUsage.CandidatesTokenCount
 		staticThoughts = staticUsage.ThoughtsTokenCount
 	}
@@ -152,6 +158,11 @@ func RenderBenchmarkTable(agenticUsage, staticUsage *genai.GenerateContentRespon
 	candDeltaStr := fmt.Sprintf("%+d output tokens", agenticCandidates-staticCandidates)
 	latDeltaStr := fmt.Sprintf("%v diff", (agenticDuration - staticDuration).Round(time.Millisecond))
 
+	agenticToolStr := fmt.Sprintf("%d (dynamic frames)", agenticToolUse)
+	if agenticToolDetails != "" {
+		agenticToolStr = fmt.Sprintf("%d (%s)", agenticToolUse, agenticToolDetails)
+	}
+
 	tbl.Row(
 		"Total Consumed Tokens",
 		fmt.Sprintf("%d", agenticTotal),
@@ -165,6 +176,20 @@ func RenderBenchmarkTable(agenticUsage, staticUsage *genai.GenerateContentRespon
 		promptDeltaStr,
 	)
 	tbl.Row(
+		"Tool-Use Tokens (load_video)",
+		agenticToolStr,
+		fmt.Sprintf("%d", staticToolUse),
+		"targeted chunk loading",
+	)
+	if agenticCached > 0 || staticCached > 0 {
+		tbl.Row(
+			"Cached Tokens (Implicit)",
+			fmt.Sprintf("%d", agenticCached),
+			fmt.Sprintf("%d", staticCached),
+			"multi-hop context reuse",
+		)
+	}
+	tbl.Row(
 		"Candidate Tokens (Output)",
 		fmt.Sprintf("%d", agenticCandidates),
 		fmt.Sprintf("%d", staticCandidates),
@@ -172,9 +197,9 @@ func RenderBenchmarkTable(agenticUsage, staticUsage *genai.GenerateContentRespon
 	)
 	tbl.Row(
 		"Reasoning Thoughts Tokens",
-		fmt.Sprintf("%d (dynamic frames)", agenticThoughts),
+		fmt.Sprintf("%d (planning)", agenticThoughts),
 		fmt.Sprintf("%d", staticThoughts),
-		"on-demand inspection",
+		"Think ➔ Act navigation",
 	)
 	tbl.Row(
 		"Latency (Wall Clock)",
@@ -184,7 +209,7 @@ func RenderBenchmarkTable(agenticUsage, staticUsage *genai.GenerateContentRespon
 	)
 
 	title := SectionHeader.Render("⚡ PERFORMANCE BENCHMARK: AGENTIC VIDEO vs. STATIC (1 FPS) INGESTION")
-	footer := MutedStyle.Render("💡 Insight: In Agentic mode, prompt tokens contain 0 video frames upfront. Frames are dynamically fetched\n   during Think ➔ Act timeline navigation and billed under reasoning thoughts.")
+	footer := MutedStyle.Render("💡 Insight: In Agentic mode, prompt tokens contain 0 video frames upfront. Targeted video/transcript chunks\n   are fetched on-demand via load_video (Tool-Use Tokens) guided by Think ➔ Act reasoning.")
 
 	return lipgloss.JoinVertical(lipgloss.Left, title, tbl.Render(), footer)
 }
@@ -272,7 +297,40 @@ func RenderMultiModelTable(results []runner.ModelBenchmarkResult) string {
 	}
 	tbl.Row(promptTokRow...)
 
-	// Row 5: Candidate Tokens
+	// Row 5: Tool-Use Tokens
+	toolTokRow := []string{"Tool-Use Tokens (load_video)"}
+	hasCached := false
+	for _, r := range results {
+		if r.Result != nil && r.Result.Usage != nil {
+			if r.Result.Usage.CachedContentTokenCount > 0 {
+				hasCached = true
+			}
+			details := telemetry.FormatModalityDetails(r.Result.Usage.ToolUsePromptTokensDetails)
+			if details != "" {
+				toolTokRow = append(toolTokRow, fmt.Sprintf("%d (%s)", r.Result.Usage.ToolUsePromptTokenCount, details))
+			} else {
+				toolTokRow = append(toolTokRow, fmt.Sprintf("%d", r.Result.Usage.ToolUsePromptTokenCount))
+			}
+		} else {
+			toolTokRow = append(toolTokRow, "—")
+		}
+	}
+	tbl.Row(toolTokRow...)
+
+	// Optional Row: Cached Tokens
+	if hasCached {
+		cacheTokRow := []string{"Cached Tokens (Implicit)"}
+		for _, r := range results {
+			if r.Result != nil && r.Result.Usage != nil {
+				cacheTokRow = append(cacheTokRow, fmt.Sprintf("%d", r.Result.Usage.CachedContentTokenCount))
+			} else {
+				cacheTokRow = append(cacheTokRow, "—")
+			}
+		}
+		tbl.Row(cacheTokRow...)
+	}
+
+	// Row 6: Candidate Tokens
 	candTokRow := []string{"Candidate Output Tokens"}
 	for _, r := range results {
 		if r.Result != nil && r.Result.Usage != nil {
@@ -283,11 +341,11 @@ func RenderMultiModelTable(results []runner.ModelBenchmarkResult) string {
 	}
 	tbl.Row(candTokRow...)
 
-	// Row 6: Reasoning Thoughts
+	// Row 7: Reasoning Thoughts
 	thoughtTokRow := []string{"Reasoning Thoughts Tokens"}
 	for _, r := range results {
 		if r.Result != nil && r.Result.Usage != nil {
-			thoughtTokRow = append(thoughtTokRow, fmt.Sprintf("%d (frames)", r.Result.Usage.ThoughtsTokenCount))
+			thoughtTokRow = append(thoughtTokRow, fmt.Sprintf("%d (planning)", r.Result.Usage.ThoughtsTokenCount))
 		} else {
 			thoughtTokRow = append(thoughtTokRow, "—")
 		}
@@ -295,7 +353,7 @@ func RenderMultiModelTable(results []runner.ModelBenchmarkResult) string {
 	tbl.Row(thoughtTokRow...)
 
 	title := SectionHeader.Render("🏎️  MULTI-MODEL BENCHMARK MATRIX (Agentic Video Understanding)")
-	footer := MutedStyle.Render("💡 Cross-Model Analysis: Newer generations optimize timeline exploration efficiency, reducing\n   both thoughts token budget and wall-clock latency while generating richer candidate answers.")
+	footer := MutedStyle.Render("💡 Cross-Model Analysis: Newer generations (e.g., gemini-3.8-flash, gemini-4-argon) optimize timeline\n   exploration efficiency, reducing tool-use and thoughts token budgets while improving answer accuracy.")
 
 	return lipgloss.JoinVertical(lipgloss.Left, title, tbl.Render(), footer)
 }

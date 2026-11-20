@@ -11,6 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
+
 // Package catalog maintains a registry of demonstration scenarios for Agentic Video.
 package catalog
 
@@ -61,7 +62,7 @@ var Scenarios = []Scenario{
 		Name:          "trailcam",
 		Title:         "Detailed Timestamp-Based Descriptions (GCS Video)",
 		Description:   "High-thinking visual analysis on a wildlife trail-cam video stored in Google Cloud Storage.",
-		VideoURI:      "https://storage.googleapis.com/generativeai-downloads/videos/Jukin_Trailcam_Videounderstanding.mp4",
+		VideoURI:      "gs://generativeai-downloads/videos/Jukin_Trailcam_Videounderstanding.mp4",
 		Prompt:        "Describe what happens in this video in detail, with timestamps.",
 		Mode:          genai.MediaProcessingAgentic,
 		ThinkingLevel: genai.ThinkingLevelHigh,
@@ -85,7 +86,7 @@ var Scenarios = []Scenario{
 		ThinkingLevel: genai.ThinkingLevelMedium,
 		MultiVideos: []string{
 			"https://www.youtube.com/shorts/y-mrGw1wW8E",
-			"https://storage.googleapis.com/generativeai-downloads/videos/Jukin_Trailcam_Videounderstanding.mp4",
+			"gs://generativeai-downloads/videos/Jukin_Trailcam_Videounderstanding.mp4",
 		},
 	},
 	{
