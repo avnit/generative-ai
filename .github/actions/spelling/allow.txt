@@ -7,11 +7,13 @@ AClient
 ADAS
 ADK
 ADMA
+AESGCM
 AEvent
 AFX
 AGG
 AIP
 AIphone
+AIza
 ALCS
 ALDS
 ALLOWALL
@@ -110,6 +112,7 @@ CAPTCH
 CASP
 CDIP
 CDNs
+CEL
 CHECKOV
 CHENNAI
 CLA
@@ -117,6 +120,7 @@ CLASSPATH
 CLIs
 CLOEXEC
 CLOUDSDK
+CMEK
 COCOAPODS
 COINIT
 CONOUT
@@ -146,6 +150,7 @@ Cardizem
 Casagrand
 Ceccotti
 Centros
+Cheruku
 Chiyoda
 Chocolat
 Choreo
@@ -168,6 +173,7 @@ Cómo
 D'orsay
 DALL
 DCR
+DEK
 DELET
 DERs
 DHH
@@ -198,6 +204,7 @@ Depatmint
 Derpanis
 Dexin
 Dgektczl
+Dhawal
 Diataxis
 Disturbia
 Doaa
@@ -234,6 +241,7 @@ Eleuther
 Eliquis
 Eliud
 Embs
+Entra
 Envane
 Enzo
 Eragon
@@ -250,6 +258,7 @@ FHIR
 FIA
 FILEFLAGS
 FILEOS
+FINV
 FITNESSS
 FLX
 FMWK
@@ -260,6 +269,7 @@ FTPS
 FYWWN
 Failsafe
 Fairall
+Fairwind
 Familia
 Fangming
 Fastmcp
@@ -280,6 +290,7 @@ Frontline
 Ftyp
 Fudd
 Fushimi
+GAESA
 GBP
 GDM
 GEOGPOINT
@@ -367,9 +378,11 @@ Hossein
 Hritik
 Hubmann
 Hyperdisk
+IBANs
 ICDAR
 ICICI
 ICML
+IDR
 IEA
 IFI
 IHDR
@@ -481,6 +494,7 @@ Lumi
 MACD
 MCP
 MCQ
+MDCT
 MDD
 MEDIANCUT
 MEGA
@@ -586,6 +600,7 @@ Nigam
 Nihonga
 Niitsuma
 Nith
+Nithin
 Nominatim
 Norsk
 ODP
@@ -687,6 +702,7 @@ REAUTH
 REPOURL
 RLA
 RLHF
+RLS
 RMSE
 RNN
 RNNs
@@ -727,10 +743,12 @@ Ruchika
 Rupjit
 SAOT
 SDKROOT
+SECP
 SEK
 SELEC
 SEMCONV
 SEO
+SEPA
 SERPER
 SHEBA
 SIMONE
@@ -742,6 +760,7 @@ SMEs
 SMSN
 SNB
 SNE
+SPIFFE
 SPII
 SPLADE
 SRE
@@ -791,6 +810,7 @@ Skaffold
 Sketchfab
 Smartbuy
 Smaug
+Smitha
 Smol
 Smurfing
 Sono
@@ -906,6 +926,7 @@ Vandoorne
 Vardhan
 Vaswani
 Vayots
+Venkat
 Verbinski
 Verilog
 Ves
@@ -953,6 +974,7 @@ Yuxi
 Yuxuan
 Yuzuru
 ZBOA
+ZDR
 ZWSP
 Zakarids
 Zemeckis
@@ -1044,6 +1066,7 @@ asid
 asis
 asplit
 astype
+ath
 ation
 atleast
 atms
@@ -1154,11 +1177,13 @@ cdiv
 cdn
 cdp
 ceb
+cel
 ceo
 cer
 cfbundle
 cfo
 chatbots
+chatcmpl
 chatmcp
 chipset
 chipsets
@@ -1180,6 +1205,7 @@ cloudtrace
 cloudveil
 clsx
 cmap
+cmek
 cmn
 cnf
 cny
@@ -1222,6 +1248,7 @@ crewai
 cristo
 crm
 crosstab
+crv
 csa
 csch
 cse
@@ -1255,6 +1282,7 @@ dedup
 deepeval
 deepseek
 defn
+dek
 delenv
 deliv
 demoable
@@ -1301,9 +1329,11 @@ docstring
 doi
 dotpath
 dotprompt
+downmixes
 dpf
 dpi
 dpo
+dpop
 dpr
 draig
 drilldown
@@ -1372,6 +1402,7 @@ euchlora
 eula
 euo
 eur
+eurobank
 evalgen
 evals
 evalset
@@ -1406,7 +1437,9 @@ figwidth
 filestem
 fillmode
 fillna
+finops
 fintech
+finvault
 fiqa
 firestore
 firewalls
@@ -1495,6 +1528,7 @@ getpid
 geval
 gfile
 gguf
+gha
 ghchinoy
 ghcr
 giallo
@@ -1597,10 +1631,12 @@ hparams
 hsa
 https
 httpx
+htu
 hvc
 hwnd
 hypercorn
 iap
+iat
 iban
 icd
 ictx
@@ -1674,6 +1710,7 @@ jetbrains
 jit
 jittering
 jiwer
+jkt
 jpy
 jsemer
 jsonable
@@ -1682,6 +1719,8 @@ jsonl
 jsonlines
 jsonpath
 jsonplus
+jti
+jtis
 jupyter
 jvm
 kaggle
@@ -1712,6 +1751,7 @@ kotlin
 kpi
 kpis
 krw
+kty
 kubectl
 kyc
 l'harmonie
@@ -1728,6 +1768,7 @@ lavfi
 lbl
 lecie
 lego
+lena
 lenght
 lenzing
 levelized
@@ -1768,6 +1809,7 @@ lsb
 lsof
 ltd
 luhrmann
+lvl
 lxml
 lycra
 lyria
@@ -1847,6 +1889,7 @@ mpga
 mpim
 mpld
 mpn
+mps
 mrag
 mro
 mrr
@@ -1930,6 +1973,7 @@ ntry
 nunique
 nvidia
 oai
+oatmilk
 objc
 ocr
 odr
@@ -2007,6 +2051,7 @@ petabytes
 pevt
 pfas
 pgadmin
+pgbouncer
 pgid
 pgvector
 pharma
@@ -2058,6 +2103,7 @@ preds
 preflight
 pregel
 prereleases
+priya
 prm
 proc
 produc
@@ -2114,6 +2160,7 @@ rahhhrr
 rai
 ramen
 randint
+rankdir
 ranksep
 rapideval
 raquin
@@ -2130,6 +2177,7 @@ rcvd
 rdoc
 reallocations
 reauth
+rebuffer
 reconst
 recontext
 recrawl
@@ -2167,11 +2215,14 @@ ringspun
 ripgrep
 rlines
 rlog
+rls
 rmcp
 rmsg
 rnd
+rolname
 rooney
 rosetta
+rpcs
 rpet
 rrf
 rsc
@@ -2191,6 +2242,7 @@ sakura
 sampwidth
 sargentii
 saveddir
+sbx
 scaffolded
 scann
 scattergl
@@ -2213,6 +2265,7 @@ selfie
 selftext
 selkirk
 seo
+sepa
 serde
 serialisable
 serper
@@ -2246,9 +2299,11 @@ sittin
 siu
 skillsets
 skincare
+skipif
 sklearn
 sku
 slf
+slo
 slowloris
 sme
 smolagent
@@ -2264,7 +2319,9 @@ sourcing
 spamming
 sparkline
 spearmanr
+spiffe
 splitlines
+spoofable
 sqkm
 sqm
 srlimit
@@ -2276,6 +2333,7 @@ ssh
 ssml
 ssn
 ssr
+ssrf
 sss
 staticmethod
 stbl
@@ -2316,6 +2374,7 @@ sxs
 sylvatica
 symlinking
 syscalls
+sysconf
 tabular
 tagline
 takahashi
@@ -2329,6 +2388,7 @@ tbl
 tbtn
 tcard
 tcd
+tco
 teardowns
 telematics
 telework
@@ -2480,6 +2540,7 @@ vos
 votre
 voxplore
 vqa
+vram
 vreason
 vrtx
 vscode
@@ -2516,6 +2577,7 @@ werther
 wght
 whitegrid
 wiersz
+wif
 wiffle
 wikipedia
 wil
@@ -2557,6 +2619,7 @@ xctest
 xcvi
 xdg
 xelatex
+xhigh
 xlabel
 xlim
 xmltodict
